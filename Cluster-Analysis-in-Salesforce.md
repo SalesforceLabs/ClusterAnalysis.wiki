@@ -157,11 +157,11 @@ ML algorithms require heavy data processing and computations. Apex developers mu
 Schema
 ------
 
-Before implementing clustering algorithms we need to design the data structure which will contain our models and clustering results. Clustering model is represented by two objects: ClusterModel\_\_c and ClusterModelField\_\_c. ClusterModel\_\_c contains model definition, such as model name, algorithm, source object name, optional data filter and a SOQL query which will be used to retrieve data from the source object. ClusterModelField\_\_c is a child object which contains definitions for each model field, such as field name, field type (numeric, categorical, text, output) and weight (used in Gower distance formula).
+Before implementing clustering algorithms we need to design the data structure which will contain our models and clustering results. Clustering model is represented by two objects: *ClusterModel\_\_c* and *ClusterModelField\_\_c*. *ClusterModel\_\_c* contains model definition, such as model name, algorithm, source object name, optional data filter and a SOQL query which will be used to retrieve data from the source object. *ClusterModelField\_\_c* is a child object which contains definitions for each model field, such as field name, field type (numeric, categorical, text, output) and weight (used in Gower distance formula).
 
-Clustering result is represented by three objects: ClusterJob\_\_c, ClusterJobCluster\_\_c and ClusterJobResult\_\_c. ClusterJob\_\_c represents a clustering job or run. A job record will be created each time we run a model. This object contains job start and end times, status, model id, number of clusters and silhouette score. ClusterJobCluster\_\_c contains the list of clusters for a job.
+Clustering result is represented by three objects: *ClusterJob\_\_c*, *ClusterJobCluster\_\_c* and *ClusterJobResult\_\_c*. *ClusterJob\_\_c* represents a clustering job or run. A job record will be created each time we run a model. This object contains job start and end times, status, model id, number of clusters and silhouette score. *ClusterJobCluster\_\_c* contains the list of clusters for a job.
 
-ClusterJobResult\_\_c contains data records copied from the source object and cluster numbers (and cluster ids) for each record.
+*ClusterJobResult\_\_c* contains data records copied from the source object and cluster numbers (and cluster ids) for each record.
 
 ![](media/image2.png)
 
