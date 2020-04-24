@@ -1,6 +1,3 @@
----
-title: 'Cluster Analysis App User Guide'
----
 
 Post installation instructions
 ==============================
