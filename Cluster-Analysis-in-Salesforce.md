@@ -71,6 +71,8 @@ Levenshtein distance returns the minimum number of single-character edits (inser
 
 It is worth noting that the Levenshtein distance is a character edit distance, it doesn't take words\' meaning into account. Therefore the words "ball" and "bill" might be in one cluster but "cat" and "kitten" will be in different clusters.
 
+For a long text variable *k* [tf-idf](https://en.wikipedia.org/wiki/Tf%E2%80%93idf) method in combination with the [Cosine similarity](https://en.wikipedia.org/wiki/Cosine_similarity) will be used to calculate the distance *S<sub>ijk</sub>*. It is based on keyword weights of each document (long text value). I will write another article to describe this method and its implementation in Apex.
+
 K-Medoids
 =========
 

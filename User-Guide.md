@@ -59,6 +59,7 @@ You can also edit SOQL query directly in the SOQL query editor. Please note that
 | Numeric | Manhattan or Euclidean distance function will be used to measure similarity of values |
 | Text | Levenstein distance function will be used to measure similarity of values. Not supported in K-means |
 | Category | An Equal (0)/Not equal (1) comparison will be used to measure similarity of values. Not supported in K-means |
+| Long Text | TF-IDF algorithm (based on identical keywords) will be used to measure similarity |
 | None | The field will be skipped for similarity calculation. This is usually set for ID and name fields which are required to identify records |
 | Cluster result output | A cluster number will be stored in this field during cluster calculations. The field name must start with \'ClusterNumber\'. Warning: **Any existing values in this field will be overwritten**. Refer to "Populating cluster number into the source object" section for more details |
 
@@ -92,6 +93,8 @@ After you click "Run" a new cluster job will be created and you will be navigate
 ![](media/userguide/image3.png)
 
 The job is executed asynchronously by batch apex classes. The calculations might take some time depending on the number of records in the dataset, clustering algorithm and the number of clustering fields. The dataset of 1000 records will be processed in 5-10 minutes depending on the current instance load. The processing time of a 100K dataset varies from 40 minutes up to 2 hours. K-Medoids algorithm is usually faster than K-Means because it uses a subset of records in most of the calculations.
+
+The clustering of LongText fields takes significantly more time than Numeric, Category or Text fields due to the complexity of TF-IDF calculations. The processing of 1000 records with long text data might take up to 1 hour with K-Medoids and up to several hours with K-Means.
 
 You can cancel the job using the "Cancel job" button. When calculations are finished the results will be displayed automatically.
 
