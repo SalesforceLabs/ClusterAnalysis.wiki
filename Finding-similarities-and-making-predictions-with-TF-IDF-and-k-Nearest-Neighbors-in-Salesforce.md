@@ -1,7 +1,3 @@
----
-title: Finding similarities and making predictions in Salesforce with k-nearest neighbors and cluster analysis
----
-
 Introduction
 ============
 
